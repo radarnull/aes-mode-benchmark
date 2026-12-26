@@ -1,0 +1,15 @@
+mode,test,status,error
+CBC,original,MATCH,
+CBC,iv_or_nonce_bit_flip,ALTERED_PLAINTEXT,
+CBC,first_ciphertext_bit_flip,ALTERED_PLAINTEXT,
+CBC,truncate_one_byte,REJECTED,ValueError
+GCM,original,MATCH,
+GCM,iv_or_nonce_bit_flip,REJECTED,InvalidTag
+GCM,first_ciphertext_bit_flip,REJECTED,InvalidTag
+GCM,truncate_one_byte,REJECTED,InvalidTag
+GCM,tag_bit_flip,REJECTED,InvalidTag
+CBC-HMAC,original,MATCH,
+CBC-HMAC,iv_or_nonce_bit_flip,REJECTED,InvalidSignature
+CBC-HMAC,first_ciphertext_bit_flip,REJECTED,InvalidSignature
+CBC-HMAC,truncate_one_byte,REJECTED,InvalidSignature
+CBC-HMAC,tag_bit_flip,REJECTED,InvalidSignature

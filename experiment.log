@@ -1,0 +1,23 @@
+Correctness: 30/30 PASS
+Tamper: CBC      original                   MATCH 
+Tamper: CBC      iv_or_nonce_bit_flip       ALTERED_PLAINTEXT 
+Tamper: CBC      first_ciphertext_bit_flip  ALTERED_PLAINTEXT 
+Tamper: CBC      truncate_one_byte          REJECTED ValueError
+Tamper: GCM      original                   MATCH 
+Tamper: GCM      iv_or_nonce_bit_flip       REJECTED InvalidTag
+Tamper: GCM      first_ciphertext_bit_flip  REJECTED InvalidTag
+Tamper: GCM      truncate_one_byte          REJECTED InvalidTag
+Tamper: GCM      tag_bit_flip               REJECTED InvalidTag
+Tamper: CBC-HMAC original                   MATCH 
+Tamper: CBC-HMAC iv_or_nonce_bit_flip       REJECTED InvalidSignature
+Tamper: CBC-HMAC first_ciphertext_bit_flip  REJECTED InvalidSignature
+Tamper: CBC-HMAC truncate_one_byte          REJECTED InvalidSignature
+Tamper: CBC-HMAC tag_bit_flip               REJECTED InvalidSignature
+Benchmark:      1,024 bytes x 30 repeats x 3 modes complete
+Benchmark:     10,240 bytes x 30 repeats x 3 modes complete
+Benchmark:    102,400 bytes x 30 repeats x 3 modes complete
+Benchmark:  1,048,576 bytes x 30 repeats x 3 modes complete
+Benchmark: 10,485,760 bytes x 30 repeats x 3 modes complete
+Benchmark: 104,857,600 bytes x 30 repeats x 3 modes complete
+All experiments passed.
+Saved 4 figures
